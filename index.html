@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Halo-style Website</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* VASTE ACHTERGROND */
+    body {
+      background-color: #000; /* zwart of donkerblauw achtergrond */
+      color: white;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* SOFT BLUE GRADIENT BACKGROUND */
+    .blur-bg {
+      background: radial-gradient(circle at center, rgba(0,140,255,0.3), rgba(0,0,0,1));
+      filter: blur(40px);
+    }
+
+    /* TYPEWRITER GLOW */
+    #typewriter {
+      text-shadow: 0 0 5px #00bfff, 0 0 10px #00bfff, 0 0 20px #00bfff;
+    }
+
+    /* CURSOR */
+    #typewriter::after {
+      content: "|";
+      margin-left: 3px;
+      opacity: 1;
+      animation: blink 0.7s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* NEON HOVER EFFECT */
+    .neon-hover:hover {
+      box-shadow: 0 0 20px #00bfff, 0 0 40px #00bfff, 0 0 60px #00bfff;
+      transform: translateY(-5px) scale(1.02);
+    }
+
+    /* ✨ MOUSE FOLLOWING GLOW */
+    .cursor-glow {
+      position: fixed;
+      width: 300px;
+      height: 300px;
+      pointer-events: none;
+      border-radius: 50%;
+      background: radial-gradient(circle,
+        rgba(0,150,255,0.35) 0%,
+        rgba(255,200,100,0.25) 40%,
+        rgba(0,0,0,0) 80%);
+      filter: blur(90px);
+      transform: translate(-50%, -50%);
+      z-index: 5;
+      mix-blend-mode: screen;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      animation: glowShift 6s ease-in-out infinite alternate;
+    }
+
+    /* KLEUREN PULSEREN SUBTIEL */
+    @keyframes glowShift {
+      0% {
+        background: radial-gradient(circle,
+          rgba(0,150,255,0.35) 0%,
+          rgba(255,200,100,0.25) 40%,
+          rgba(0,0,0,0) 80%);
+      }
+      50% {
+        background: radial-gradient(circle,
+          rgba(255,190,100,0.3) 0%,
+          rgba(0,140,255,0.25) 50%,
+          rgba(0,0,0,0) 80%);
+      }
+      100% {
+        background: radial-gradient(circle,
+          rgba(0,180,255,0.4) 0%,
+          rgba(255,180,80,0.25) 40%,
+          rgba(0,0,0,0) 80%);
+      }
+    }
+  </style>
+</head>
+
+<body class="relative">
+
+  <!-- ZACHTE BLUR ACHTERGROND -->
+  <div class="absolute inset-0 blur-bg w-full h-full"></div>
+
+  <!-- CURSOR GLOW -->
+  <div class="cursor-glow" id="cursor-glow"></div>
+
+  <!-- NAVBAR -->
+  <header class="fixed top-0 left-0 w-full z-20 flex justify-between items-center px-10 py-6 bg-black/20 backdrop-blur-xl">
+    <div class="text-white font-semibold tracking-wide">Thida Dekker Projectdocumentatie 1GDM1</div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="relative z-10 flex flex-col justify-center items-center text-center h-screen px-4">
+    <h1 id="typewriter" class="text-6xl md:text-7xl font-bold mb-4 tracking-tight whitespace-nowrap"></h1>
+
+    <script>
+      const text = "Lost in Tra(i)nslation.";
+      let index = 0;
+      const speed = 80;
+
+      function typeEffect() {
+        if (index < text.length) {
+          document.getElementById("typewriter").innerHTML += text.charAt(index);
+          index++;
+          setTimeout(typeEffect, speed);
+        }
+      }
+
+      window.onload = typeEffect;
+    </script>
+
+    <p class="text-gray-300 max-w-xl text-lg mb-8">Thida Dekker.</p>
+    <a href="page1.html">
+      <button class="px-6 py-3 bg-white text-black rounded-xl font-semibold hover:bg-blue-400 hover:text-black hover:shadow-[0_0_20px_#00bfff] transition">
+        Get Started
+      </button>
+    </a>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <section class="relative z-10 px-10 py-20">
+    <h2 class="text-4xl font-bold mb-10 glow-text">App's that I used</h2>
+
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="bg-white/5 backdrop-blur-lg p-6 rounded-2xl border border-white/10 neon-hover transition">
+        <h3 class="text-2xl font-semibold mb-3">Visual Studio Code</h3>
+      </div>
+      <div class="bg-white/5 backdrop-blur-lg p-6 rounded-2xl border border-white/10 neon-hover transition">
+        <h3 class="text-2xl font-semibold mb-3">ChatGPT</h3>
+      </div>
+      <div class="bg-white/5 backdrop-blur-lg p-6 rounded-2xl border border-white/10 neon-hover transition">
+        <h3 class="text-2xl font-semibold mb-3">Figma</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✨ SMOOTH TRAILING GLOW SCRIPT -->
+  <script>
+    const glow = document.getElementById("cursor-glow");
+    let targetX = window.innerWidth / 2;
+    let targetY = window.innerHeight / 2;
+    let currentX = targetX;
+    let currentY = targetY;
+
+    document.addEventListener("mousemove", (e) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+      glow.style.opacity = 1;
+    });
+
+    document.addEventListener("mouseleave", () => {
+      glow.style.opacity = 0;
+    });
+
+    function animate() {
+      currentX += (targetX - currentX) * 0.08;
+      currentY += (targetY - currentY) * 0.08;
+      glow.style.left = `${currentX}px`;
+      glow.style.top = `${currentY}px`;
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Weeks - Halo-style</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .blur-bg {
+      background: radial-gradient(circle at center, rgba(0,140,255,0.5), rgba(0,0,0,0.9));
+      filter: blur(40px);
+    }
+
+    /* Hide scrollbar but still scrollable */
+    .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+    }
+    .scrollbar-hide {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-black text-white min-h-screen font-sans relative overflow-x-hidden flex flex-col">
+
+  <!-- SOFT BLUE BACKGROUND BLUR -->
+  <div class="absolute inset-0 blur-bg w-full h-full"></div>
+
+  <!-- NAVBAR -->
+  <header class="fixed top-0 left-0 w-full z-20 flex justify-between items-center px-10 py-6 bg-black/20 backdrop-blur-xl">
+    <div class="text-white font-semibold tracking-wide">Thida Dekker Projectdocumentatie 1GDM1</div>
+    <nav>
+      <ul class="flex gap-6 text-sm opacity-90">
+        <li><a href="index.html" class="hover:text-blue-400 transition">Home</a></li>
+       
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HORIZONTAAL SCROLLBARE BLUR-KAARTEN -->
+  <main class="relative z-10 flex-grow flex items-center justify-center px-6">
+    <div class="w-full max-w-6xl">
+      <h2 class="text-4xl font-bold mb-8 text-center">Mijn Project Weken</h2>
+      <div class="flex gap-6 overflow-x-auto scrollbar-hide py-4 px-2">
+
+        <!-- Week 1 -->
+        <a href="page2.html" class="flex-none w-64 bg-white/10 backdrop-blur-lg p-6 rounded-2xl border border-white/20 hover:border-blue-400/40 transition">
+          <h3 class="text-2xl font-semibold mb-2">Week 1</h3>
+          <p class="text-gray-300">Introductie en eerste stappen in projectdocumentatie.</p>
+        </a>
+
+        <!-- Week 2 -->
+        <a href="page3.html" class="flex-none w-64 bg-white/10 backdrop-blur-lg p-6 rounded-2xl border border-white/20 hover:border-blue-400/40 transition">
+          <h3 class="text-2xl font-semibold mb-2">Week 2</h3>
+          <p class="text-gray-300">Eerste experimenten en opzet van de structuur.</p>
+        </a>
+
+        <!-- Week 3 -->
+        <a href="page4.html" class="flex-none w-64 bg-white/10 backdrop-blur-lg p-6 rounded-2xl border border-white/20 hover:border-blue-400/40 transition">
+          <h3 class="text-2xl font-semibold mb-2">Week 3</h3>
+          <p class="text-gray-300">Verdieping in ontwerp.</p>
+        </a>
+
+        <!-- Week 4 -->
+        <a href="page5.html" class="flex-none w-64 bg-white/10 backdrop-blur-lg p-6 rounded-2xl border border-white/20 hover:border-blue-400/40 transition">
+          <h3 class="text-2xl font-semibold mb-2">Week 4</h3>
+          <p class="text-gray-300">figma proces.</p>
+        </a>
+
+        <!-- Week 5 -->
+        <a href="page6.html" class="flex-none w-64 bg-white/10 backdrop-blur-lg p-6 rounded-2xl border border-white/20 hover:border-blue-400/40 transition">
+          <h3 class="text-2xl font-semibold mb-2">Week 5</h3>
+          <p class="text-gray-300">Figma proces.</p>
+        </a>
+
+        <!-- Week 6 -->
+        <a href="page7.html" class="flex-none w-64 bg-white/10 backdrop-blur-lg p-6 rounded-2xl border border-white/20 hover:border-blue-400/40 transition">
+          <h3 class="text-2xl font-semibold mb-2">Week 6</h3>
+          <p class="text-gray-300">van figma naar code.</p>
+        </a>
+
+        <!-- Week 7 -->
+        <a href="page8.html" class="flex-none w-64 bg-white/10 backdrop-blur-lg p-6 rounded-2xl border border-white/20 hover:border-blue-400/40 transition">
+          <h3 class="text-2xl font-semibold mb-2">Week 7</h3>
+          <p class="text-gray-300">begin projectdocumentatie.</p>
+        </a>
+
+        <!-- Week 8 -->
+        <a href="page9.html" class="flex-none w-64 bg-white/10 backdrop-blur-lg p-6 rounded-2xl border border-white/20 hover:border-blue-400/40 transition">
+          <h3 class="text-2xl font-semibold mb-2">Week 8</h3>
+          <p class="text-gray-300">Feedback verwerken en optimalisaties maken.</p>
+        </a>
+
+        <!-- Week 9 -->
+        <a href="page10.html" class="flex-none w-64 bg-white/10 backdrop-blur-lg p-6 rounded-2xl border border-white/20 hover:border-blue-400/40 transition">
+          <h3 class="text-2xl font-semibold mb-2">Week 9</h3>
+          <p class="text-gray-300">Laatste aanpassingen.</p>
+        </a>
+
+        <!-- Week 10 -->
+        <a href="page11.html" class="flex-none w-64 bg-white/10 backdrop-blur-lg p-6 rounded-2xl border border-white/20 hover:border-blue-400/40 transition">
+          <h3 class="text-2xl font-semibold mb-2">Week 10</h3>
+          <p class="text-gray-300">Gsm schermen.</p>
+        </a>
+
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>
+
+
+
